@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Conversor de Dólar</title>
+    <title>Conversor de Moedas em Tempo Real</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,34 +13,91 @@
 
     <h1>CONVERSOR DE DÓLAR</h1>
 
-    <input placeholder="VALOR EM REAIS" type="number">
+    <p id="cotacaoDolar">Carregando cotação...</p>
 
-    <button onclick="CONVERTER()">CONVERTER</button>
+    <input id="realDolar" placeholder="VALOR EM REAIS" type="number">
 
-    <input placeholder="Resultado" type="text">
+    <button onclick="converterDolar()">CONVERTER</button>
+
+    <br><br>
+
+    <input id="resultadoDolar" placeholder="Resultado" type="text" readonly>
 
     <h1>CONVERSOR DE EURO</h1>
 
-    <input placeholder="VALOR EM REAIS" type="number">
+    <p id="cotacaoEuro">Carregando cotação...</p>
 
-    <button onclick="CONVERTER()">CONVERTER</button>
+    <input id="realEuro" placeholder="VALOR EM REAIS" type="number">
 
-    <input placeholder="Resultado" type="text">
+    <button onclick="converterEuro()">CONVERTER</button>
+
+    <br><br>
+
+    <input id="resultadoEuro" placeholder="Resultado" type="text" readonly>
+
     <script>
-        const VALORDOLAR = document.querySelector("input");
 
-        function CONVERTER() {
-            const valorconvertido = Number(VALORDOLAR.value) / 5;
-}
-          
-    </script>
-    <script>
-        const VALOREURO = document.querySelector("input");
+        async function carregarCotacoes() {
+            try {
+                const respostaDolar = await fetch(
+                    "https://economia.awesomeapi.com.br/json/last/USD-BRL"
+                );
 
-    function CONVERTER() {
-            const valorconvertido = Number(VALOREURO.value) / 5;
+                const dadosDolar = await respostaDolar.json();
 
-       }
+                document.getElementById("cotacaoDolar").innerHTML =
+                    `Cotação do dólar: R$ ${Number(dadosDolar.USDBRL.bid).toFixed(2)}`;
+
+                const respostaEuro = await fetch(
+                    "https://economia.awesomeapi.com.br/json/last/EUR-BRL"
+                );
+
+                const dadosEuro = await respostaEuro.json();
+
+                document.getElementById("cotacaoEuro").innerHTML =
+                    `Cotação do euro: R$ ${Number(dadosEuro.EURBRL.bid).toFixed(2)}`;
+
+            } catch (erro) {
+                console.error("Erro ao carregar cotações:", erro);
+            }
+        }
+
+        async function converterDolar() {
+            const valor = document.getElementById("realDolar").value;
+
+            const resposta = await fetch(
+                "https://economia.awesomeapi.com.br/json/last/USD-BRL"
+            );
+
+            const dados = await resposta.json();
+
+            const cotacao = Number(dados.USDBRL.bid);
+
+            const convertido = Number(valor) / cotacao;
+
+            document.getElementById("resultadoDolar").value =
+                `US$ ${convertido.toFixed(2)}`;
+        }
+
+        async function converterEuro() {
+            const valor = document.getElementById("realEuro").value;
+
+            const resposta = await fetch(
+                "https://economia.awesomeapi.com.br/json/last/EUR-BRL"
+            );
+
+            const dados = await resposta.json();
+
+            const cotacao = Number(dados.EURBRL.bid);
+
+            const convertido = Number(valor) / cotacao;
+
+            document.getElementById("resultadoEuro").value =
+                `€ ${convertido.toFixed(2)}`;
+        }
+
+        carregarCotacoes();
+
     </script>
 
 </body>
