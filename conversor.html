@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Conversor de Dólar</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <h1>CONVERSOR DE DÓLAR</h1>
@@ -13,32 +15,33 @@
     <input placeholder="VALOR EM REAIS" type="number">
 
     <button onclick="CONVERTER()">CONVERTER</button>
-    
+
+    <input placeholder="Resultado" type="text">
+
     <h1>CONVERSOR DE EURO</h1>
 
     <input placeholder="VALOR EM REAIS" type="number">
 
     <button onclick="CONVERTER()">CONVERTER</button>
 
-
+    <input placeholder="Resultado" type="text">
     <script>
         const VALORDOLAR = document.querySelector("input");
 
         function CONVERTER() {
             const valorconvertido = Number(VALORDOLAR.value) / 5;
-
-            alert(`O valor em dólar é US$ ${valorconvertido}`);
-        }
+}
+          
     </script>
     <script>
         const VALOREURO = document.querySelector("input");
 
-        function CONVERTER() {
+    function CONVERTER() {
             const valorconvertido = Number(VALOREURO.value) / 5;
 
-            alert(`O valor em dólar é US$ ${valorconvertido}`);
-        }
+       }
     </script>
 
 </body>
+
 </html>
